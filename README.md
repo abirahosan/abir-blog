@@ -23,6 +23,8 @@ A new post shows for visitors after about a minute. Drafts stay in the browser t
 | `photos/` | Photos used in posts |
 | `img/` | The scenes and the opening film |
 | `fonts/` | Geist, Newsreader, Anek Bangla and Noto Serif Bengali (SIL Open Font License) |
+| `music/theme.mp3` | The blog's music: an original piece, played with the free FluidR3 orchestra (Frank Wen, MIT License) |
+| `js/music.js` | Plays the music and remembers if a visitor muted it |
 | `js/host.js` | Loads the posts, and saves them when the owner is signed in |
 | `js/blog.js` | The posts, the reader and the editor |
 | `js/stage.js`, `js/flight.js` | The scenes, the opening and the flight between them (WebGL) |

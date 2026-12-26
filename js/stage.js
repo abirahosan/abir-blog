@@ -75,7 +75,7 @@ Film.draw=async()=>{Film.end();const v=Film.add('canvas');try{
 Film.end=()=>{Film.pics?.forEach(m=>m.close?.());Film.pics=null;if(Film.v){const v=Film.v;Film.v=null;v.remove();if(Film.url){v.src='';URL.revokeObjectURL(Film.url);Film.url=null}}Film.ok=false};
 Film.paint=t=>{const n=Film.step2,i=Math.min(Film.pics.length-1,Math.floor(t*60/n)*n);if(i===Film.at||!Film.pics[i])return;Film.at=i;(Film.c=Film.v.getContext('2d',{alpha:false})).drawImage(Film.pics[i],0,0)};
 Film.fail=()=>{if(!fly?.film)return Film.end();if(Film.v&&!Film.pics){Object.assign(fly,{film:false,go:false,w:4,t:0,held:0});Film.draw()}else{Film.end();Object.assign(fly,{film:false,t:0,k:.5})}}; // no video: pictures. No pictures either: the rush
-Film.start=()=>{fly.film=true;fly.t=0;if(Film.pics){Film.paint(0);Film.v.classList.add('on')}else{const v=Film.v;v.play().then(()=>v.classList.add('on'),e=>{if(Film.v===v)Film.fail()})}};
+Film.start=()=>{dispatchEvent(new Event('film'));fly.film=true;fly.t=0;if(Film.pics){Film.paint(0);Film.v.classList.add('on')}else{const v=Film.v;v.play().then(()=>v.classList.add('on'),e=>{if(Film.v===v)Film.fail()})}};
 // the scene follows the film's own clock, then finishes settling by itself
 Film.step=raw=>{const v=Film.v;if(v&&Film.pics){fly.t+=Math.min(raw,.1);Film.paint(fly.t)}else if(!v||v.ended||fly.t>1.2)fly.t+=Math.min(raw,.1);else if(v.currentTime>0){fly.t=v.currentTime;if(v.paused)fly.t=1.3}else if((fly.held=(fly.held||0)+raw)>1.5)return Film.fail();
   const e=Math.min(1,Math.max(0,(fly.t-.92)/.30)),f=e*e*(3-2*e);if(v){v.style.opacity=1-f;if(f===1)Film.end()}if(fly.t>1.25)land();if(fly.t>=2)fly=null};

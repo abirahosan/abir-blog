@@ -58,6 +58,7 @@ body.film:not(.reading) .lbox{transform:none;transition-duration:4.8s}body.film.
 #nav a,#nav button{height:40px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--ink);text-decoration:none;font-weight:400;font-size:15px;line-height:40px;transition:background-color .15s}
 #nav a:hover,#nav button:hover{background:#ffffff14}
 #nav a,#nav button{white-space:nowrap}@media(max-width:480px){#nav{gap:0;padding-inline:8px}#nav a,#nav button{padding-inline:10px}#nav .own~.own{margin-left:auto}#brand,#nav span{display:none}}
+.snd{display:inline-grid;place-items:center}#nav .snd{width:44px;padding:0;flex:none}.btn.snd{width:48px;padding:0}.snd .wv,.snd.on .mt{display:none}.snd.on .wv{display:inline}@media(max-width:350px){#nav a,#nav button{padding-inline:7px}#nav .snd{width:36px}}@media(max-width:480px){#nav .snd{order:9}#nav:not(:has(.own:not([hidden]))) .snd{margin-left:auto}}
 #nav span{flex:1}#brand{font-weight:500!important;font-size:16px!important}
 #film{position:relative}
 #shot{position:sticky;top:0;height:100svh;min-height:320px;overflow:hidden}
@@ -85,7 +86,7 @@ body:not(.melts) .frame{transform-origin:56% 40%;will-change:transform}@media(ma
 #state{position:absolute;inset:auto 0 calc(var(--bar) + 8px);padding-inline:clamp(20px,5vw,64px);color:var(--soft)}
 </style>
 <noscript><p style="position:relative;z-index:9;padding:120px 24px">This blog needs JavaScript to show its posts and scenes. Turn it on and reload the page.</p></noscript>
-<nav id="nav" aria-label="Main"><a href="#top" id="brand">Abir Ahosan Ratul</a><span></span><a href="#posts">All posts</a><a href="#about">About</a><button class="own" id="setBtn" hidden>Settings</button><button class="own" id="writeBtn" hidden>Write</button></nav>
+<nav id="nav" aria-label="Main"><a href="#top" id="brand">Abir Ahosan Ratul</a><span></span><a href="#posts">All posts</a><a href="#about">About</a><button class="snd" id="sound" type="button" aria-label="Play music"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5z"/><path class="wv" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="mt" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button class="own" id="setBtn" hidden>Settings</button><button class="own" id="writeBtn" hidden>Write</button></nav>
 <header id="film"><div id="shot">
   <div class="frame" id="intro"><h1 id="name">Abir Ahosan Ratul</h1><p class="sub" id="tag">Thoughts, stories and links, whenever they turn up. Each one has its own scene.</p>
     <div class="acts"><button class="btn main" id="latest">Read the latest</button><button class="btn" id="lucky">Pick one for me</button></div></div>
@@ -184,7 +185,7 @@ body.reading main,body.reading #nav{visibility:hidden}body.reading #film{opacity
 #toast{position:fixed;inset:auto 0 32px;margin:auto;width:fit-content;max-width:90%;background:var(--ink);color:#0a100c;border-radius:8px;padding:12px 20px;font-weight:500;border:0}
 </style>
 <dialog id="read" aria-labelledby="rtitle"><div id="prog"></div>
-  <div id="bar"><button class="btn" id="rclose">Back</button><span></span><button class="btn own" id="redit" hidden>Edit</button><button class="btn own" id="rdel" hidden>Delete</button></div>
+  <div id="bar"><button class="btn" id="rclose">Back</button><span></span><button class="btn snd" type="button" aria-label="Play music"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5z"/><path class="wv" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="mt" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button class="btn own" id="redit" hidden>Edit</button><button class="btn own" id="rdel" hidden>Delete</button></div>
   <div id="rhead"><p id="rmeta"></p><h2 id="rtitle"></h2><p id="rlink"></p></div>
   <div id="rmain"><div id="rbody"></div></div><div id="rend"><button id="rnext">Next<b id="rnextT"></b></button></div>
 </dialog>
@@ -221,8 +222,9 @@ body.reading main,body.reading #nav{visibility:hidden}body.reading #film{opacity
 <div id="toast" role="status" popover="manual"></div>
 <script src="js/host.js?3c8a01fa"></script>
 <script src="js/flight.js?f08c0c52"></script>
-<script src="js/stage.js?607f8cc9"></script>
+<script src="js/stage.js?f3bed316"></script>
 <script src="js/melt.js?6b2dfe08"></script>
+<script src="js/music.js?afd8afda"></script>
 <script src="js/blog.js?3902b0ac"></script>
 </body>
 </html>
