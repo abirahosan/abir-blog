@@ -25,7 +25,7 @@ const hush=()=>{if(a&&!a.paused)fade(0,.45,()=>a.pause());own=false};
 
 // SoundCloud's player. It stays in its own frame and only messages go in and out, so none of its code runs in this page.
 const HOST='https://w.soundcloud.com',box=document.getElementById('credit');
-const song={live:false,ready:false,over:!box,ours:false,at:0,frame:null,wait:0,ramp:0,vol:0,sinks:false};
+const song={live:false,ready:false,over:!box,ours:false,at:0,frame:null,wait:0,ramp:0,vol:0,len:0,sinks:false};
 const tell=(method,value)=>song.frame?.contentWindow?.postMessage(JSON.stringify({method,value}),HOST);
 song.load=()=>{if(song.frame||song.over)return;const f=song.frame=document.createElement('iframe');f.title='Music: Purpose Is Glorious by Natalie Holt, on SoundCloud';f.allow='autoplay; encrypted-media';f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;left:-9999px;bottom:0;width:300px;height:120px;border:0;opacity:0;pointer-events:none';
   f.src=HOST+'/player/?url='+encodeURIComponent(box.href)+'&auto_play=false&hide_related=true&show_comments=false&show_reposts=false&show_teaser=false';document.body.append(f)};
@@ -39,9 +39,10 @@ addEventListener('message',e=>{if(e.origin!==HOST||!song.frame||e.source!==song.
   const k=m?.method;
   if(k==='ready'){if(song.ready)return;song.ready=true;song.over=false;for(const n of['play','pause','finish','playProgress','error'])tell('addEventListener',n);if(on&&!document.hidden&&!song.live)song.play()}
   else if(k==='play'){clearTimeout(song.idle);if(!song.told){song.ours=song.over=false;if(!on){on=true;mem('on')}}song.told=false}
-  else if(k==='playProgress'){const t=m.value?.currentPosition||0;if(!t||song.ours)return;song.at=t;const len=t/(m.value.relativePosition||1);if(song.live&&!song.sinks&&t>3e3&&len-t<2200&&len>1e4){song.sinks=true;song.go(0,3)}if(!song.live){if(!on||document.hidden){song.stop();return}song.live=true;song.vol=0;clearTimeout(song.wait);song.wait=0;listen(false);hush();song.up();show()}}
+  else if(k==='playProgress'){const t=m.value?.currentPosition||0;if(!t||song.ours)return;song.at=t;if(song.live&&!song.sinks&&t>3e3&&song.len-t<2200&&song.len>1e4){song.sinks=true;song.go(0,3)}if(!song.live){if(!on||document.hidden){song.stop();return}song.live=true;song.vol=0;tell('getCurrentSound');clearTimeout(song.wait);song.wait=0;listen(false);hush();song.up();show()}}
+  else if(k==='getCurrentSound'){if(m.value?.duration)song.len=m.value.duration} // a preview's own length, not the song's
   else if(k==='pause'){clearTimeout(song.idle);if(song.live&&!song.ours)song.idle=setTimeout(()=>{if(song.live){song.live=false;on=false;mem('off');show()}},500)}
-  else if(k==='finish'){clearTimeout(song.idle);if(!song.live)return;if(song.at>3e3){song.at=0;tell('seekTo',0);song.told=true;tell('play');song.up();return}song.live=false;song.over=true;piece();show()}
+  else if(k==='finish'){clearTimeout(song.idle);if(!song.live)return;if(song.at>3e3){song.len=song.at;song.at=0;tell('seekTo',0);song.told=true;tell('play');song.up();return}song.live=false;song.over=true;piece();show()}
   else if(k==='error'){song.over=true;song.live=false;if(on)piece();show()}});
 
 const start=()=>{if(!on||document.hidden||going())return;if(song.over){piece();return}prime();song.ask()};
