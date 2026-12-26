@@ -24,7 +24,7 @@ A new post shows for visitors after about a minute. Drafts stay in the browser t
 | `img/` | The scenes and the opening film |
 | `fonts/` | Geist, Newsreader, Anek Bangla and Noto Serif Bengali (SIL Open Font License) |
 | (from SoundCloud) | The song: [Purpose Is Glorious](https://soundcloud.com/natalieholtmusic/purpose-is-glorious) by Natalie Holt, streamed by SoundCloud's own player and not stored here |
-| `music/theme.mp3` | Plays where the song can't, and after a SoundCloud preview ends: an original piece, played with the free FluidR3 orchestra (Frank Wen, MIT License) |
+| `music/theme.mp3` | Plays only where SoundCloud can't: an original piece, played with the free FluidR3 orchestra (Frank Wen, MIT License) |
 | `js/music.js` | Plays the music and remembers if a visitor muted it |
 | `js/host.js` | Loads the posts, and saves them when the owner is signed in |
 | `js/blog.js` | The posts, the reader and the editor |
