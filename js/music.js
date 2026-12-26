@@ -1,10 +1,10 @@
 // The blog's music. On the public site it is "Purpose Is Glorious" by Natalie Holt, streamed by SoundCloud's own
-// player, out of sight like on the network roadmap, with a credit link in the top bar. It loops. An original piece plays only
-// where SoundCloud can't. Music starts with the site when the browser allows sound; otherwise a card asks, and the first tap,
-// click or key starts it too. The button with the bars turns it off and on, and the choice is remembered.
+// player, out of sight like on the network roadmap, with a credit link in the footer. It loops. An original piece plays only
+// where SoundCloud can't. On every visit a card asks to turn the sound on, once the film bars have fully closed in. The
+// button with the bars turns it off and on. A copy of the blog without the card starts its music by itself.
 (()=>{
 const FILE='music/theme.mp3',LOUD=.6,all=()=>document.querySelectorAll('.snd'),mem=v=>{try{if(v)localStorage.setItem('blog-music',v);return localStorage.getItem('blog-music')}catch{return null}};
-let on=mem()!=='off',a=null,own=false,ramp=0,tries=0;
+const card=document.getElementById('ask');let on=!card&&mem()!=='off',a=null,own=false,ramp=0,tries=0;
 const going=()=>own||song.live;
 const blobOf=async()=>(await fetch(FILE)).blob();
 const show=()=>{const g=going();box?.classList.toggle('on',song.live);for(const b of all()){b.classList.toggle('on',g);b.setAttribute('aria-label',g?'Mute music':'Play music');b.title=g?'Mute music':'Play music'}};
@@ -53,9 +53,13 @@ const wake=()=>{if(safari&&!ctx&&!own&&AC){ctx=new AC();ctx.resume()}};
 const first=e=>{if(!e.target.closest?.('.snd,#ask')){wake();start()}},KINDS=['pointerup','touchend','click','keydown'];
 const listen=yes=>KINDS.forEach(k=>(yes?addEventListener:removeEventListener)(k,first,true));
 for(const b of all())b.onclick=flip;show();
-// the card that asks to turn the sound on, once the opening is over and only if the music couldn't start by itself
-const card=document.getElementById('ask'),asks=()=>{if(card&&on&&!going()&&!document.hidden&&!document.querySelector('dialog[open]'))card.showModal()};
-if(card){const no=()=>{on=false;mem('off');listen(false);card.close()};document.getElementById('askOn').onclick=()=>{on=true;mem('on');card.close();wake();start()};
+// the card waits for the bars to stand still; when a post is opened straight away there are no bars, so it waits for the post
+if(card){const B=document.body.classList,bar=document.querySelector('.lbox');let calm=0;
+  const look=setInterval(()=>{if(going()){clearInterval(look);return}
+    const post=document.getElementById('read').open,busy=!B.contains('film')||B.contains('flying')||document.querySelector('dialog[open]:not(#read)');
+    calm=!busy&&(post||/^(none|matrix\(1, 0, 0, 1, 0, 0\))$/.test(getComputedStyle(bar).transform))?calm+1:0;
+    if(calm>=(post?10:2)){clearInterval(look);song.load();card.showModal()}},120)}
+if(card){const no=()=>{card.close()};document.getElementById('askOn').onclick=()=>{on=true;mem('on');card.close();wake();start()};
   document.getElementById('askNo').onclick=document.getElementById('askX').onclick=no;card.addEventListener('cancel',e=>{e.preventDefault();no()});card.addEventListener('click',e=>{if(e.target===card)no()})}
 let was='';document.addEventListener('visibilitychange',()=>{if(document.hidden){was=song.live?'song':own?'own':'';if(song.live)song.stop();if(own){clearInterval(ramp);a.pause()}show()}else if(on&&was==='song'){song.ask()}else if(on&&was==='own')piece()});
 if(on){listen(true);if(!navigator.connection?.saveData){let once=()=>{once=()=>{};if(safari)setTimeout(song.load,7000);else start();setTimeout(asks,5800)};addEventListener('film',()=>once());setTimeout(()=>once(),5000)}}
