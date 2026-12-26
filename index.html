@@ -82,6 +82,12 @@ body.film:not(.reading) .lbox{transform:none;transition-duration:4.8s}body.film.
 #time button:hover::before{background:#e8efe980}
 #time i{position:absolute;left:0;bottom:28px;font:400 13px/16px var(--ui);color:var(--soft);white-space:nowrap;opacity:0;transition:opacity .15s}
 #time button:hover i,#time button:focus-visible i{opacity:1}#time button:nth-last-child(-n+2) i{left:auto;right:0}
+/* the scroll cue: a thread hangs from the scene down to the timeline, with a drop of light running along it */
+#cue{position:absolute;z-index:1;left:50%;bottom:calc(var(--bar)*.5 - 11px);width:72px;margin-left:-36px;padding:0;border:0;background:none;color:#dfe7e1;font:400 14px/16px var(--ui);display:grid;justify-items:center;gap:4px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s,color .15s}
+#cue i{display:block;position:relative;width:2px;height:calc(var(--bar)*.36);border-radius:2px;background:#e8efe92e;overflow:hidden}
+#cue i::after{content:"";position:absolute;inset:0;background:linear-gradient(#5fd68c00,var(--acc) 70%,#c8ffdc);transform:translateY(-100%);animation:cue 2.2s var(--ease) infinite}@keyframes cue{0%{transform:translateY(-100%)}65%,100%{transform:translateY(100%)}}
+#cue:hover{color:var(--ink)}body.film #deck.start #cue{opacity:1;visibility:inherit;transition:opacity .9s 4.6s,visibility 0s 4.6s,color .15s}body.film.seen #deck.start #cue{transition-delay:.3s,.3s,0s}#deck.start:has(#time :is(:hover,:focus-visible)) #cue{opacity:0!important}
+@media(prefers-reduced-motion:reduce){#cue i::after{animation:none;transform:none}}
 #when{position:absolute;left:clamp(20px,5vw,64px);bottom:calc(var(--bar)*.5 + 4px);font:500 clamp(18px,1.9vw,26px)/1.2 var(--ui);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:0;pointer-events:none}
 body:not(.melts) .frame{transform-origin:56% 40%;will-change:transform}@media(max-aspect-ratio:9/10){body:not(.melts) .frame{transform-origin:50% 20%}}
 #melt{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}body.melts .acts{transition:opacity .14s}body.melts.flying #rhead{transform:none;opacity:1}body.melts.flying #rlink{opacity:0}body.melts #rhead{transition:none}
@@ -95,7 +101,7 @@ body:not(.melts) .frame{transform-origin:56% 40%;will-change:transform}@media(ma
   <div id="frames"></div>
   <p id="state" role="status">Loading posts</p>
 </div></header>
-<div id="deck" role="navigation" aria-label="Timeline"><p id="when" aria-hidden="true"></p><div id="time" role="group" aria-label="Jump to a post"></div></div>
+<div id="deck" role="navigation" aria-label="Timeline"><p id="when" aria-hidden="true"></p><button id="cue" type="button" aria-label="Scroll to the first post">Scroll<i aria-hidden="true"></i></button><div id="time" role="group" aria-label="Jump to a post"></div></div>
 
 <style>
 #list{background:var(--bg);position:relative;border-top:1px solid var(--line)}
@@ -228,6 +234,6 @@ body.reading main,body.reading #nav{visibility:hidden}body.reading #film{opacity
 <script src="js/stage.js?f3bed316"></script>
 <script src="js/melt.js?6b2dfe08"></script>
 <script src="js/music.js?4efa6e0d"></script>
-<script src="js/blog.js?3902b0ac"></script>
+<script src="js/blog.js?7da73d35"></script>
 </body>
 </html>

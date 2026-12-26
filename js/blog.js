@@ -38,7 +38,7 @@ const smooth=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smoot
 const STEP=1.6,calm=smooth==='auto';let tall_=innerHeight,cur_=0;
 const lay=()=>{tall_=$('shot').offsetHeight||innerHeight;};
 const go=i=>{busyGo=true;clearTimeout(go.t);go.t=setTimeout(()=>busyGo=false,1600);scrollTo({top:$('film').offsetTop+i*STEP*tall_,behavior:smooth})};
-let busyGo=false,run=0,down=false;
+let busyGo=false,run=0,down=false;$('cue').onclick=()=>go(1);
 const goal=()=>Math.max(0,Math.min(film.length-1,(scrollY-$('film').offsetTop)/(STEP*tall_)));
 function roll(){if(reading)return;if(calm||Math.abs(goal()-cur_)>4)cur_=goal();if(!run)run=requestAnimationFrame(step);place()}
 let last_=0;
@@ -57,7 +57,7 @@ function place(){
   if(ab)S.show('glass');else if(n){S.show(film[i].scene,film[j].scene,m);if(film[j+1])S.warm(film[j+1].scene);if(film[i-1])S.warm(film[i-1].scene)}
   // the date runs from one post to the other while you travel
   const w=$('when'),o=Math.max(0,Math.min(1,(Math.sin(Math.PI*m)-.35)*2.4));w.style.opacity=ab||Melt.on?0:o;if(o&&n>1){const a=film[i].p?.at??Date.now(),b=film[j].p?.at??a;w.textContent=when(a+(b-a)*m*m*(3-2*m))}
-  S.dim=0;S.push=0;$('deck').classList.toggle('past',$('list').getBoundingClientRect().top<innerHeight*.97);
+  S.dim=0;S.push=0;$('deck').classList.toggle('start',n>1&&at<.03);$('deck').classList.toggle('past',$('list').getBoundingClientRect().top<innerHeight*.97);
 }
 // if you stop halfway, the journey finishes by itself
 let rest=0;const settle=()=>{clearTimeout(rest);rest=setTimeout(()=>{if(reading||down||busyGo||calm)return;const g=goal(),k=g-Math.floor(g);if(g<film.length-1&&k>.012&&k<.988&&$('list').getBoundingClientRect().top>innerHeight)go(Math.round(g+(k>.5?.0:.0)))},260)};
