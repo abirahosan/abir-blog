@@ -72,18 +72,18 @@ function paint(A,B,m){
   bind(0,fa.t);g.bindFramebuffer(g.FRAMEBUFFER,fb.f);g.uniform2f(u.step_,rad/fw,0);quad();bind(0,fb.t);g.bindFramebuffer(g.FRAMEBUFFER,fa.f);g.uniform2f(u.step_,0,rad/fh);quad();
   g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,box.width,box.height);g.enable(g.BLEND);g.useProgram(PL.q);u=PL.u;g.uniform2f(u.view,W,H);g.uniform4f(u.Q,x0,y0,w,h);g.uniform2f(u.area,...area);g.uniform2f(u.cell,.5/fw,.5/fh);g.uniform1f(u.goo,goo);g.uniform1i(u.T,0);bind(0,fa.t);quad()}
 function tick(t){run=0;const dt=prev?Math.min(.1,(t-prev)/1000):0;prev=t;let pair=null;
-  if(job){job.t+=dt;if(job.t>=job.back+job.s||!job.A&&job.t<0){const d=job.done;end();d?.()}else{const u=Math.max(0,(job.t-job.back)/job.s);if(job.t<job.out&&job.A)pair=[job.A,null,job.t/job.out];else if(u>0)pair=[null,sheetOf(job.el),u];more()}}
+  if(job){job.t+=dt;if(job.begin&&job.t>=job.back){job.begin();job.begin=null}if(job.t>=job.back+job.s||!job.A&&job.t<0){const d=job.done;end();d?.()}else{const u=Math.max(0,(job.t-job.back)/job.s);if(job.t<job.out&&job.A)pair=[job.A,null,job.t/job.out];else if(u>0)pair=[null,sheetOf(job.el),u];more()}}
   if(!job&&at.a){const o=part(at.m,OUT),n=part(at.m,IN);if(at.m<.5&&o>0&&o<1)pair=[sheetOf(at.a),null,o];else if(at.m>.5&&n>0&&n<1)pair=[null,sheetOf(at.b),n]}
   show();draw(pair)}
 function draw(pair){box.style.visibility=pair?'visible':'hidden';if(!pair)return;g.viewport(0,0,box.width,box.height);g.bindFramebuffer(g.FRAMEBUFFER,null);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);
   const[A,B,m]=pair;paint(A?.small,B?.small,m);paint(A?.big,B?.big,m)}
-const end=()=>{if(job?.own)drop(job.A);job=null};
+const end=()=>{job?.begin?.();if(job?.own)drop(job.A);job=null};
 // scrolling holds the melt between two scenes
 M.between=(a,b,m)=>{if(a===at.a&&b===at.b&&m===at.m)return;at={a,b,m};if(!run)wake()};
 // takes a picture of the words now on screen, before the page moves on
 M.take=els=>{fit();if(job){if(job.t<job.out&&job.A){job.own=false;return job.A}if(job.t<job.back+job.s*.6)return null;return sheet(words(job.el))}const S=els.length?sheet(els):null;if(S)draw([S,null,0]);return S};
 // melts that picture away now, and another block's words in after `back` seconds
-M.into=(A,el,back=1.5,s=.8,done)=>{fit();end();job={A,own:!!A,el,out:.34,back,s,t:0,done};show();wake()};
+M.into=(A,el,back=1.5,s=.8,done,begin)=>{fit();if(job)job.begin=null;end();job={A,own:!!A,el,out:.34,back,s,t:0,done,begin};show();wake()};
 M.finish=()=>{if(job){const d=job.done;end();d?.();show();wake()}};M.busy=()=>!!job;
 M.words=words;M.clear=()=>{for(const s of saved.values())drop(s.S);saved.clear();wake()};
 addEventListener('resize',()=>{fit();M.clear()});document.fonts?.addEventListener?.('loadingdone',M.clear);

@@ -65,8 +65,9 @@ addEventListener('scroll',settle,{passive:true});for(const e of['touchstart','po
 const become=(old,el,back)=>{const a=el.querySelector('.acts');if(a){a.style.transition='none';a.style.opacity=0;setTimeout(()=>a.style.transition='',80)}Melt.into(old,el,back,.8,()=>{if(!reading)place()});place()};
 // the words now on screen, in a scene or in an open post
 const onScreen=()=>{if(reading)return[...Melt.words($('rhead')),...$('rbody').children,...$('rnext').children];const f=film[Math.round(cur_)];return f&&$('list').getBoundingClientRect().top>innerHeight*.4?Melt.words(f.el):[]};
-let reading=false,replay;{const B=document.body.classList,open=!location.hash.slice(1)&&S.arrive('thread');const start=()=>{B.remove('opening');B.add('film');if(Melt.on&&!reading&&scrollY<innerHeight*.05)become(null,$('intro'),.4);else if(!reading)place();setTimeout(()=>B.add('seen'),5200)};if(open){B.add('opening');S.landed(start)}else setTimeout(start,700);replay=()=>{if(!S.arrive('thread'))return;B.remove('film','seen');B.add('opening');S.landed(start)}} // the blog's name plays the opening again
-S.off=()=>{if(reading)return false;const l=$('list').getBoundingClientRect();return l.top<=0&&l.bottom>=innerHeight};
+const HOME=/^#?(all|top|posts|about)?$/,bare=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch{location.hash='all'}};
+let reading=false,replay;{const B=document.body.classList,open=HOME.test(location.hash)&&S.arrive('thread');const start=()=>{B.remove('opening');B.add('film');if(Melt.on&&!reading&&scrollY<innerHeight*.05)become(null,$('intro'),.4);else if(!reading)place();setTimeout(()=>B.add('seen'),5200)};if(open){B.add('opening');S.landed(start)}else setTimeout(start,700);replay=()=>{if(!S.arrive('thread'))return;B.remove('film','seen');B.add('opening');S.landed(start)}} // the blog's name plays the opening again
+S.off=()=>{if(reading)return $('rmain').getBoundingClientRect().top<-170;const l=$('list').getBoundingClientRect();return l.top<=0&&l.bottom>=innerHeight};
 addEventListener('scroll',roll,{passive:true});addEventListener('resize',()=>{lay();roll()});
 
 /* ---------- list ---------- */
@@ -117,29 +118,32 @@ const text=s=>str(s).replace(/\r/g,'').split(/\n\s*\n/).filter(x=>x.trim()).map(
   if(L.every(l=>/^>/.test(l)))return inline(ce('blockquote'),L.map(l=>l.replace(/^>\s?/,'')).join(' '));
   if(L.every(l=>/^- /.test(l))){const u=ce('ul');L.forEach(l=>u.append(inline(ce('li'),l.slice(2))));return u}
   const p=ce('p');L.forEach((l,i)=>{if(i)p.append(ce('br'));inline(p,l)});return p});
+let home_='';
 function open_(id){if(location.hash==='#'+id)route();else location.hash=id}
 function route(){
   const p=posts.find(x=>'#'+x.id===location.hash),d=$('read');
   if(!p){shut();return}
   const old=Melt.on?Melt.take(onScreen()):null;
-  const was=reading?posts.indexOf(cur):0;cur=p;reading=true;document.body.classList.add('reading');const flew=S.fly(sceneOf(p),!was||posts.indexOf(p)>=was?1:-1,2.1,old?.34:0);S.push=1;if(!flew)S.surge();if(flew){S.landed(()=>document.body.classList.remove('flying'));document.body.classList.add('flying')}const solo=!p.title;
+  const was=reading?posts.indexOf(cur):0;cur=p;reading=true;if(!home_)home_=document.title;document.body.classList.add('reading');const flew=S.fly(sceneOf(p),!was||posts.indexOf(p)>=was?1:-1,2.1,old?.34:0);S.push=1;if(!flew)S.surge();if(flew){S.landed(()=>{if(!Melt.on)document.body.classList.remove('flying')});document.body.classList.add('flying')}const solo=!p.title;
   $('read').className=solo?'thought':'';$('rtitle').textContent=solo?plain(p.body)||label(p):p.title;
   $('rmeta').textContent=meta(p)+(p.tags.length?'  '+p.tags.map(t=>'#'+t).join(' '):'');
   $('rlink').replaceChildren();if(p.url){const a=ce('a','Open '+host(p.url));a.href=p.url;$('rlink').append(a)}
   $('rbody').replaceChildren(...article(p,solo));$('rmain').hidden=!$('rbody').childElementCount;
   const n=posts[(posts.indexOf(p)+1)%posts.length];$('rnext').hidden=n===p;$('rnextT').textContent=cut(label(n),90);$('rnext').onclick=()=>open_(n.id);
-  $('rdel').textContent='Delete';if(!d.open)d.showModal();if(d.dataset.id!==p.id)d.scrollTop=0;$('rclose').blur();S.warm(sceneOf(n));d.dataset.id=p.id;if(Melt.on)Melt.into(old,$('rhead'),flew?1.62+(old?.34:0):.4);bar();
+  $('rdel').textContent='Delete';if(!d.open)d.showModal();if(d.dataset.id!==p.id)d.scrollTop=0;$('rclose').blur();S.warm(sceneOf(n));d.dataset.id=p.id;if(Melt.on)Melt.into(old,$('rhead'),flew?1.62+(old?.34:0):.4,.8,null,()=>document.body.classList.remove('flying'));document.title=label(p)+' | '+(site.name||home_);bar();
 }
 const bar=()=>{const d=$('read'),m=d.scrollHeight-d.clientHeight;$('prog').style.transform=`scaleX(${m>4?d.scrollTop/m:0})`;if(reading)S.dim=Math.min(1,d.scrollTop/(innerHeight*.7))};
 let left=null;const shut=()=>{if(!$('read').open)return;if(Melt.on)left=Melt.take(onScreen());$('read').close()};$('read').oncancel=e=>{if(e.target===$('read')&&Melt.on)left=Melt.take(onScreen())};
 $('read').onscroll=()=>{bar();if($('read').scrollTop>4)Melt.finish?.()};
-$('read').onclose=()=>{reading=false;document.body.classList.remove('reading');const f=film[Math.round(cur_)];if(f&&$('list').getBoundingClientRect().top>0){const lead=left?.34:0;S.fly(f.scene,-1,1,lead);if(Melt.on){become(left,f.el,.8+lead);left=null}}else Melt.finish?.();roll();if(posts.some(x=>'#'+x.id===location.hash))location.hash='all'};
+$('read').onclose=()=>{reading=false;document.body.classList.remove('reading');const f=film[Math.round(cur_)];if(f&&$('list').getBoundingClientRect().top>0){const lead=left?.34:0;S.fly(f.scene,-1,1,lead);if(Melt.on){become(left,f.el,.8+lead);left=null}}else Melt.finish?.();roll();if(posts.some(x=>'#'+x.id===location.hash))bare();document.body.classList.remove('flying');document.title=site.name||home_};
 $('rclose').onclick=shut;
 addEventListener('hashchange',route);
 $('lucky').onclick=e=>{const o=posts.filter(p=>p!==cur);const l=o.length?o:posts;if(l.length)open_(l[Math.random()*l.length|0].id)};
-$('up').onclick=()=>scrollTo({top:0,behavior:smooth});$('latest').onclick=()=>posts[0]&&open_(posts[0].id);
-$('brand').onclick=e=>{e.preventDefault();if(scrollY<9)replay();else scrollTo({top:0,behavior:smooth})};
-for(const a of document.querySelectorAll('#nav a[href="#posts"],#nav a[href="#about"]'))a.onclick=e=>{e.preventDefault();$(a.hash==='#posts'?'list':'about').scrollIntoView({behavior:smooth})};
+// a long way goes straight there instead of racing through every scene in between
+const jump=y=>{const far=Math.abs(y-scrollY)>innerHeight*2.5;if(far)Melt.finish?.();scrollTo({top:y,behavior:far?'instant':smooth});if(far){cur_=goal();place()}};
+$('up').onclick=()=>jump(0);$('latest').onclick=()=>posts[0]&&open_(posts[0].id);
+$('brand').onclick=e=>{e.preventDefault();if(scrollY<9)replay();else jump(0)};
+for(const a of document.querySelectorAll('#nav a[href="#posts"],#nav a[href="#about"]'))a.onclick=e=>{e.preventDefault();jump($(a.hash==='#posts'?'list':'about').getBoundingClientRect().top+scrollY)};
 
 /* ---------- writing ---------- */
 let editing=null,shots=[],pending=0,assets=null; const KEY='random-things-unsent';
@@ -223,7 +227,7 @@ $('rdel').onclick=async()=>{if(!owner)return;const b=$('rdel');if(b.textContent=
 
 /* ---------- settings ---------- */
 function brand(){
-  if(site.name){$('name').textContent=$('foot').textContent=$('brand').textContent=document.title=site.name}
+  if(site.name){$('name').textContent=$('foot').textContent=$('brand').textContent=site.name;if(!reading)document.title=site.name}
   if('tag' in site)$('tag').textContent=site.tag;if(site.about)$('aboutText').textContent=site.about}
 try{site=JSON.parse(localStorage.getItem('blog-site'))||{}}catch{} // the name from last time, so a new one shows straight away
 brand();

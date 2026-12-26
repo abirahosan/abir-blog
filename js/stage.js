@@ -63,7 +63,8 @@ const blobOf=async f=>(await fetch('img/'+f)).blob();
 const Film={v:null,ok:false,pics:null,safari:/apple/i.test(navigator.vendor)};
 const early=n=>window.openingFilm?.name===n?openingFilm.got:blobOf(n);
 Film.add=t=>{const v=Film.v=document.createElement(t);v.className='film';v.setAttribute('aria-hidden','true');box.append(v);return v};
-Film.load=()=>{Film.end();return Film.safari?Film.draw():Film.video()};
+Film.load=()=>{Film.end();const c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType)))return; // saves data: the rush opens the site
+  return Film.safari?Film.draw():Film.video()};
 Film.video=async()=>{const v=Film.add('video');try{v.muted=v.playsInline=v.disableRemotePlayback=true;v.preload='auto';for(const a of['muted','playsinline'])v.setAttribute(a,'');
     v.src=Film.url=URL.createObjectURL(new Blob([await early('opening.mp4')],{type:'video/mp4'}));await new Promise((ok,no)=>{v.oncanplaythrough=ok;v.onerror=()=>no(v.error);v.load();setTimeout(ok,2500)});if(v.readyState<2)throw Error('film not ready');Film.ok=Film.v===v}catch(e){console.warn(e);if(Film.v===v)Film.draw()}};
 Film.draw=async()=>{Film.end();const v=Film.add('canvas');try{
@@ -81,7 +82,7 @@ Film.step=raw=>{const v=Film.v;if(v&&Film.pics){fly.t+=Math.min(raw,.1);Film.pai
 async function grab(u){try{return await createImageBitmap(await(await fetch(u)).blob(),{premultiplyAlpha:'none'})}catch{const i=new Image();i.src=u;await i.decode();return i}}
 async function load(n){
   const key=keyOf(n);if(store[key])return store[key].p;const s=store[key]={};
-  const get=async f=>createImageBitmap(await blobOf(f),{premultiplyAlpha:'none'});
+  const get=async f=>createImageBitmap(await(window.firstPics?.[f]?.catch(()=>blobOf(f))||blobOf(f)),{premultiplyAlpha:'none'});
   if(isPhoto(n)){s.p=grab(Photos.url(n.slice(6))).then(i=>{s.t=[tex(i,0,1),empty,empty];s.k=[0,0,0,FOG.photo];s.r=(i.naturalWidth||i.width)/(i.naturalHeight||i.height)}).catch(()=>{delete store[key]});return s.p}
   s.p=(async()=>{const k=HAS[n],[p,f,r]=await Promise.all([get(key+'.webp'),k&1?get(key+'-flow.webp'):null,k&2?get(key+'-front.webp'):null]);
     s.t=[tex(p,0,1),f?tex(f):empty,r?tex(r,1):empty];s.k=[k&1?GAIN[n]:0,k&2?1:0,HUE[n]||0,FOG[n]??1]})().catch(()=>{delete store[key]});return s.p}
@@ -105,7 +106,14 @@ function draw(){
   if(!Stage.live){Stage.live=true;if(fly?.open&&!film)fly.t=0;box.classList.add('on');if(!calm)setTimeout(()=>{if(!Stage.lost)Flight.warm({W:cv.width,H:cv.height,seed:1,t:0,vp:Stage.vp(),m:[0,0]})},700)}}
 let landing=null;const land=()=>{const f=landing;landing=null;f?.()};Stage.landed=f=>{land();landing=f;setTimeout(()=>{if(landing===f)land()},fly?.open?20000:9000)}; // runs f once the flight is nearly over
 let prev=0,px=-1,py=-1,moved=false;
-function frame(t){requestAnimationFrame(frame);const raw=(t-prev)/1000,dt=Math.min(.05,raw);prev=t;if(document.hidden||Stage.off?.())return;const e=x=>1-Math.exp(-dt*x);
+// nothing is happening on screen: the scene only breathes, so 30 pictures a second are plenty. That halves the work for the battery
+const saved_=(()=>{try{return +localStorage.getItem('stage-lite')||1}catch{return 1}})();let seenAt=0,busyAt=0,gap=16,few=0,quick=0,lite=Math.min(1,Math.max(.6,saved_)),next=lite;const lively=()=>{busyAt=performance.now()};
+function frame(t){requestAnimationFrame(frame);const step=t-seenAt;seenAt=t;if(document.hidden||Stage.off?.()){prev=t;if(next!==lite){lite=next;size()}return} // changing size makes some browsers blink, so it waits until the scene is out of sight
+  if(fly||want[2]>0&&want[2]<1||surge>.02||wave[2]<1.6)lively();if(t-busyAt>700&&t-prev<30)return;
+  // a device that can't keep up gets a slightly softer picture, never a stuttering one
+  if(!fly&&!calm&&step<400&&Stage.live){gap+=(step-gap)*.05;const now=next;if(gap>27&&(gap<32.3||gap>34.5)){quick=0;if(++few>90&&next===lite&&lite>.6)next=Math.max(.6,lite-.2)}else{few=0;if(gap<19&&++quick>900&&next===lite&&lite<1)next=Math.min(1,lite+.2)}
+    if(next!==now){few=quick=0;try{localStorage.setItem('stage-lite',next)}catch{}}}
+  const raw=(t-prev)/1000,dt=Math.min(.05,raw);prev=t;const e=x=>1-Math.exp(-dt*x);
   if(!calm)T+=dt;mx+=((calm?0:tx)-mx)*e(2.4);my+=((calm?0:ty)-my)*e(2.4);dim+=(Stage.dim-dim)*e(9);push+=(Stage.push-push)*e(2.2);surge*=Math.exp(-dt*1.7);wave[2]+=dt;
   if(Film.v&&!fly?.open)Film.end();
   if(fly?.open&&!fly.go){fly.w=(fly.w||0)+raw;if(!Film.v||fly.w>14){fly.go=true;Film.end()}else if(Film.ok&&store[keyOf(fly.to)]?.t){fly.go=true;Film.start()}} // the film gets a moment to load
@@ -115,7 +123,7 @@ function frame(t){requestAnimationFrame(frame);const raw=(t-prev)/1000,dt=Math.m
   tg.globalCompositeOperation='source-over';tg.fillStyle=`rgba(0,0,0,${Math.min(.5,dt*2.2)})`;tg.fillRect(0,0,96,64);
   if(moved&&px>=0){moved=false;tg.globalCompositeOperation='lighter';const r=11,g=tg.createRadialGradient(px*96,py*64,0,px*96,py*64,r);g.addColorStop(0,'rgba(255,255,255,.30)');g.addColorStop(1,'rgba(255,255,255,0)');tg.fillStyle=g;tg.fillRect(0,0,96,64)}
   draw()}
-addEventListener('pointermove',e=>{px=e.clientX/W;py=e.clientY/H;moved=true;if(e.pointerType==='mouse'){tx=(px-.5)*2;ty=(py-.5)*2}},{passive:true});
+addEventListener('pointermove',e=>{lively();px=e.clientX/W;py=e.clientY/H;moved=true;if(e.pointerType==='mouse'){tx=(px-.5)*2;ty=(py-.5)*2}},{passive:true});
 Stage.pulse=(x,y)=>{wave=[x/W,y/H,0]};addEventListener('pointerdown',e=>{if(!e.target.closest('.sheet'))Stage.pulse(e.clientX,e.clientY)},{passive:true});
 Stage.surge=()=>surge=1;
 // where the timeline leads: beside the text on wide screens, above it on phones
@@ -124,9 +132,10 @@ Stage.vp=()=>tall?[.5,.40]:[.56,.47];
 Stage.fly=(to,dir=1,s=2.1,wait=0)=>{const from=fly?fly.to:want[2]>.5?want[1]:want[0];want=[to,to,0];if(!gl||calm||from===to)return Stage.show(to);load(to);fly={from,to,dir,s,t:-wait,k:0};return true};
 // the site opens on the film and settles on its first scene
 Stage.arrive=(to,s=2.8)=>{if(!gl||calm||!Flight.ok)return false;fly={from:to,to,dir:1,s,t:0,k:.5,open:1};Film.load();return true};
-Stage.show=(a,b=a,k=0)=>{if(fly&&!(a===fly.to&&k===0)&&!(b===fly.to&&k===1))fly=null;want=[a,b,k];if(gl){load(a);if(b!==a)load(b)}else{const n=k>.5?b:a;box.style.backgroundImage=isPhoto(n)?`linear-gradient(#060a0866,#060a08b3),url(${Photos.url(n.slice(6))})`:`url(img/${n}-${tall?'t':'w'}-still.webp)`}};
-Stage.warm=n=>{if(gl)load(n)};
+const waiting=()=>document.body.classList.contains('opening');
+Stage.show=(a,b=a,k=0)=>{if(fly&&!(a===fly.to&&k===0)&&!(b===fly.to&&k===1))fly=null;want=[a,b,k];if(gl){load(a);if(b!==a&&(k>0||!waiting()))load(b)}else{const n=k>.5?b:a;box.style.backgroundImage=isPhoto(n)?`linear-gradient(#060a0866,#060a08b3),url(${Photos.url(n.slice(6))})`:`url(img/${n}-${tall?'t':'w'}-still.webp)`}};
+Stage.warm=n=>{if(gl&&!waiting())load(n)};
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();Stage.lost=true;box.classList.remove('on');box.classList.add('still')});
-function size(){W=innerWidth;H=innerHeight;const was=tall;tall=W/H<.9;const k=Math.min(devicePixelRatio||1,W>1000?1.5:1.75,2200/W);cv.width=W*k;cv.height=H*k;if(was!==tall)Stage.show(...want);draw()}
+function size(){W=innerWidth;H=innerHeight;const was=tall;tall=W/H<.9;const k=lite*Math.min(devicePixelRatio||1,W>1000?1.5:1.75,2200/W);cv.width=W*k;cv.height=H*k;if(was!==tall)Stage.show(...want);draw()}
 init();size();if(!gl||calm)box.classList.add('still');Stage.show('thread');addEventListener('resize',size);requestAnimationFrame(frame);
 }

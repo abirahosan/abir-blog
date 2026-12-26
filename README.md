@@ -22,6 +22,7 @@ A new post shows for visitors after about a minute. Drafts stay in the browser t
 | `data/blog.json` | All posts and the blog's name and texts |
 | `photos/` | Photos used in posts |
 | `img/` | The scenes and the opening film |
+| `fonts/` | Geist, Newsreader, Anek Bangla and Noto Serif Bengali (SIL Open Font License) |
 | `js/host.js` | Loads the posts, and saves them when the owner is signed in |
 | `js/blog.js` | The posts, the reader and the editor |
 | `js/stage.js`, `js/flight.js` | The scenes, the opening and the flight between them (WebGL) |
