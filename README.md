@@ -1,4 +1,4 @@
-# Abir Ahosan Ratul: my blog
+# Loose Threads, by Abir Ahosan Ratul
 
 Thoughts, stories and links. Each post fills the screen with its own dark green scene.
 
