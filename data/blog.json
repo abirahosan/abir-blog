@@ -1,0 +1,143 @@
+{
+ "site": {
+  "about": "This is where I write whatever is on my mind. Some posts are one line long. Some take a week.",
+  "name": "Abir Ahosan Ratul",
+  "tag": "Thoughts, stories and links, whenever they turn up. Each one has its own scene."
+ },
+ "posts": {
+  "for-you-for-all-of-us-my34o5s0": {
+   "at": 1798211453760,
+   "body": "i want to be a person who will always move forward.\n\n[photo 1]\n\n[photo 1]",
+   "color": "",
+   "kind": "thought",
+   "photos": [
+    {
+     "cap": "",
+     "h": 1308,
+     "id": "86f14f8bc8180fc2617d0cca591462e0",
+     "n": 1,
+     "w": 736
+    }
+   ],
+   "scene": "tunnel",
+   "shape": "",
+   "tags": [
+    "life"
+   ],
+   "title": "For you, For all of us",
+   "url": ""
+  },
+  "sample-roof": {
+   "kind": "story",
+   "title": "The night the power went out",
+   "color": "tomato",
+   "shape": "burst",
+   "tags": [
+    "life",
+    "night"
+   ],
+   "at": 1798176000000,
+   "sample": true,
+   "body": "Everything stopped at once. The fan, the router, the neighbour's television. For about ten seconds nobody made a sound.\n\nThen the whole building walked up to the roof.\n\n# What people do without a screen\n\nSomeone brought a guitar with five strings. Someone else brought mangoes. A boy from the third floor explained the stars to us, and got most of them wrong with total confidence.\n\n> We had lived above each other for four years and learned each other's names in one hour.\n\nWhen the lights came back, a few people cheered. Most of us stayed where we were.\n\nI think about that a lot. The best evening of the month was the one where nothing worked."
+  },
+  "sample-tea": {
+   "kind": "thought",
+   "title": "",
+   "color": "sun",
+   "shape": "circle",
+   "tags": [
+    "tea"
+   ],
+   "at": 1798099200000,
+   "sample": true,
+   "body": "Tea tastes better when someone else makes it. I have no explanation."
+  },
+  "sample-under-construction": {
+   "kind": "link",
+   "title": "A page about old web pages",
+   "color": "sky",
+   "shape": "pill",
+   "tags": [
+    "internet"
+   ],
+   "at": 1798012800000,
+   "sample": true,
+   "url": "https://info.cern.ch",
+   "body": "The first website ever made is still online. No pictures, no colours, just links. It loads faster than anything I opened today."
+  },
+  "sample-playlist": {
+   "kind": "story",
+   "title": "Songs I only play at 2 am",
+   "color": "pink",
+   "shape": "tile",
+   "tags": [
+    "music",
+    "night"
+   ],
+   "at": 1797840000000,
+   "sample": true,
+   "body": "Some songs do not work in daylight. I tried. They sound thin, like a photo of a photo.\n\nMy rules for a 2 am song:\n\n- It has to be slow, but not sad\n- No song I also use as an alarm\n- It must survive being played three times in a row\n\nThe list is short. That is the point of it."
+  },
+  "sample-unread": {
+   "kind": "thought",
+   "title": "",
+   "color": "white",
+   "shape": "pill",
+   "tags": [
+    "books"
+   ],
+   "at": 1797667200000,
+   "sample": true,
+   "body": "Buying books and reading books are two separate hobbies."
+  },
+  "sample-walk": {
+   "kind": "story",
+   "title": "I walked home by a different road",
+   "color": "ink",
+   "shape": "circle",
+   "tags": [
+    "city",
+    "life"
+   ],
+   "at": 1797408000000,
+   "sample": true,
+   "body": "It took eleven minutes longer. I found a shop that only repairs umbrellas, a wall painted like the sea, and a cat who clearly runs the street.\n\nI have lived here for years and I had seen **none of it**.\n\nTomorrow I will try the road after that one."
+  },
+  "sample-bug": {
+   "kind": "thought",
+   "title": "The bug was a missing comma",
+   "color": "pink",
+   "shape": "burst",
+   "tags": [
+    "code"
+   ],
+   "at": 1797235200000,
+   "sample": true,
+   "body": "Four hours. One comma. I also cleaned my whole desk, so call it a draw."
+  },
+  "sample-rain": {
+   "kind": "thought",
+   "title": "Rain sounds free",
+   "color": "sky",
+   "shape": "circle",
+   "tags": [
+    "weather"
+   ],
+   "at": 1796976000000,
+   "sample": true,
+   "body": "People pay for apps that play rain. We get the full version every July."
+  },
+  "sample-learning": {
+   "kind": "story",
+   "title": "Learning things badly on purpose",
+   "color": "sun",
+   "shape": "tile",
+   "tags": [
+    "learning"
+   ],
+   "at": 1796630400000,
+   "sample": true,
+   "body": "This month I tried to draw one hand a day. They all look like gloves full of spoons.\n\nBut the thirtieth pair of spoons is better than the first. Nobody tells you how good that feels, because by then most people have stopped.\n\nNext month: whistling."
+  }
+ }
+}

@@ -1,0 +1,2 @@
+/* the opening film is asked for first, before anything else on the page */
+history.scrollRestoration='manual';if(!location.hash.slice(1)&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const n=/apple/i.test(navigator.vendor)?'opening.json':'opening.mp4';window.openingFilm={name:n,got:fetch('img/'+n,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()})};openingFilm.got.catch(()=>{})}

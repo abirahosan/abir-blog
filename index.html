@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Abir Ahosan Ratul</title>
+<meta name="description" content="Thoughts, stories and links by Abir Ahosan Ratul. Each one has its own scene.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta property="og:type" content="website"><meta property="og:title" content="Abir Ahosan Ratul"><meta property="og:description" content="Thoughts, stories and links by Abir Ahosan Ratul. Each one has its own scene."><meta property="og:url" content="https://abirahosan.github.io/abir-blog/"><meta property="og:image" content="https://abirahosan.github.io/abir-blog/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#060a08">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="js/early.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500&family=Geist:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Noto+Serif+Bengali:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#060a08;--card:#0d1310;--raise:#161d19;--line:#e8efe914;--ink:#e8efe9;--soft:#a7b2aa;--mute:#818c85;--acc:#5fd68c;--ease:cubic-bezier(.22,1,.36,1);--ui:Geist,"Anek Bangla",system-ui,sans-serif;--read:Newsreader,"Noto Serif Bengali",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/24px var(--ui);overflow-x:clip}
+h1,h2,h3{font-weight:500;margin:0;overflow-wrap:break-word;text-wrap:balance}
+p{margin:0}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
+.btn{height:48px;padding:0 20px;border:0;border-radius:8px;background:#ffffff14;color:var(--ink);font-weight:500;transition:background-color .15s var(--ease),transform .15s var(--ease)}
+.btn:hover{background:#ffffff24}.btn:active{transform:scale(.98)}
+.btn.main{background:var(--ink);color:#0a100c}.btn.main:hover{background:#fff}
+.wrap{max-width:1200px;margin:auto;padding-inline:clamp(20px,5vw,64px)}
+[hidden]{display:none!important}
+#stage{position:fixed;inset:0;z-index:-1;background:#060a08 50% 50%/cover}#stage.still{background-image:url(img/thread-w-still.webp)}
+@media(max-aspect-ratio:9/10){#stage.still{background-image:url(img/thread-t-still.webp)}}
+#stage canvas{width:100%;height:100%;display:block;opacity:0;transition:opacity .5s}
+#stage.on canvas{opacity:1}
+body.opening #stage:not(.on)::after{content:"";position:absolute;left:50%;top:50%;width:140px;height:2px;margin-left:-70px;border-radius:2px;background:linear-gradient(90deg,#5fd68c00 0,#5fd68c 50%,#5fd68c00 100%) 100% 0/200% 100%;opacity:0;animation:wait 1.6s .9s linear infinite}@keyframes wait{0%{opacity:.75;background-position:100% 0}100%{opacity:.75;background-position:-100% 0}}
+#stage .film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;visibility:hidden}#stage .film.on{visibility:visible}
+@media(max-aspect-ratio:3/2){#stage .film{object-position:76% 50%}}
+@media(max-aspect-ratio:9/10){#stage .film{inset:auto;left:50%;top:50%;width:100vh;height:100vw;width:100lvh;transform:translate(-50%,-50%) rotate(-90deg);object-position:64% 50%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage" aria-hidden="true"><canvas id="gl"></canvas></div>
+<div class="lbox" aria-hidden="true"></div><div class="lbox low" aria-hidden="true"></div>
+
+<style>
+:root{--bar:clamp(74px,12svh,128px);--film:cubic-bezier(.45,0,.12,1)}@media(max-height:500px){:root{--bar:52px}}
+/* the film bars: they close in slowly when the site opens and pull away when a post is entered */
+.lbox{position:fixed;z-index:1;inset:0 0 auto;height:var(--bar);background:#000;pointer-events:none;transform:translateY(-101%);transition:transform 1.1s var(--film)}
+.lbox.low{inset:auto 0 0;transform:translateY(101%)}
+#intro>*,#nav,#deck{transition:opacity 1.1s}body.opening #intro>*,body.opening #nav,body.opening #deck{opacity:0;transition:none}
+body.film:not(.reading) .lbox{transform:none;transition-duration:4.8s}body.film.seen:not(.reading) .lbox{transition-duration:2.4s}
+#nav{position:fixed;z-index:5;inset:0 0 auto;height:var(--bar);display:flex;align-items:center;gap:4px;padding:0 clamp(12px,4vw,52px)}
+#deck{position:fixed;z-index:2;inset:auto 0 0;height:var(--bar)}#deck.past,body.reading #deck{opacity:0;visibility:hidden}
+#nav a,#nav button{height:40px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--ink);text-decoration:none;font-weight:400;font-size:15px;line-height:40px;transition:background-color .15s}
+#nav a:hover,#nav button:hover{background:#ffffff14}
+#nav a,#nav button{white-space:nowrap}@media(max-width:480px){#nav{gap:0;padding-inline:8px}#nav a,#nav button{padding-inline:10px}#nav .own~.own{margin-left:auto}#brand,#nav span{display:none}}
+#nav span{flex:1}#brand{font-weight:500!important;font-size:16px!important}
+#film{position:relative}
+#shot{position:sticky;top:0;height:100svh;min-height:440px;overflow:hidden}
+.frame{position:absolute;inset:auto 0 calc(var(--bar) + clamp(20px,4.5svh,44px));padding-inline:clamp(20px,5vw,64px);opacity:0;visibility:hidden}
+.frame>*{max-width:1000px}
+.frame h1{font-size:clamp(56px,10vw,136px);line-height:.98;letter-spacing:-.035em}
+.frame h2{font-size:clamp(36px,6.2vw,84px);line-height:1.04;letter-spacing:-.03em}
+.frame.thought h2{font-size:clamp(28px,4.2vw,56px);line-height:1.16;letter-spacing:-.02em;max-width:22em}
+.frame .meta{color:#c9d3cc;margin-bottom:16px;font-size:15px}
+.frame .sub{margin-top:20px;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:#c9d3cc;max-width:36rem}
+.frame .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+@media(min-width:900px) and (min-aspect-ratio:9/10){.frame h2,.frame.thought h2,#rtitle,.thought #rtitle{max-width:min(54vw,860px)!important}}
+#time{position:absolute;inset:auto clamp(12px,4.4vw,56px) calc(var(--bar)*.5 - 34px);display:flex;align-items:center}
+#time button{flex:1;height:44px;padding:0;border:0;background:none;position:relative}
+#time button::before{content:"";position:absolute;inset:21px 0 auto;height:2px;background:#e8efe933}
+#time button::after{content:"";position:absolute;inset:21px 0 auto;height:2px;background:var(--acc);transform:scaleX(var(--p,0));transform-origin:0 0}
+#time button:hover::before{background:#e8efe980}
+#time i{position:absolute;left:0;bottom:28px;font:400 13px/16px var(--ui);color:var(--soft);white-space:nowrap;opacity:0;transition:opacity .15s}
+#time button:hover i,#time button:focus-visible i{opacity:1}#time button:nth-last-child(-n+2) i{left:auto;right:0}
+#when{position:absolute;left:clamp(20px,5vw,64px);bottom:calc(var(--bar)*.5 + 4px);font:500 clamp(18px,1.9vw,26px)/1.2 var(--ui);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:0;pointer-events:none}
+.frame{transform-origin:56% 40%;will-change:transform}@media(max-aspect-ratio:9/10){.frame{transform-origin:50% 20%}}
+#melt{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}body.melts .acts{transition:opacity .14s}body.melts.flying #rhead{transform:none;opacity:1}body.melts.flying #rlink{opacity:0}body.melts #rhead{transition:none}
+#state{position:absolute;inset:auto 0 calc(var(--bar) + 8px);padding-inline:clamp(20px,5vw,64px);color:var(--soft)}
+</style>
+<nav id="nav" aria-label="Main"><a href="#top" id="brand">Abir Ahosan Ratul</a><span></span><a href="#posts">All posts</a><a href="#about">About</a><button class="own" id="setBtn" hidden>Settings</button><button class="own" id="writeBtn" hidden>Write</button></nav>
+<header id="film"><div id="shot">
+  <div class="frame" id="intro"><h1 id="name">Abir Ahosan Ratul</h1><p class="sub" id="tag">Thoughts, stories and links, whenever they turn up. Each one has its own scene.</p>
+    <div class="acts"><button class="btn main" id="latest">Read the latest</button><button class="btn" id="lucky">Pick one for me</button></div></div>
+  <div id="frames"></div>
+  <p id="state" role="status">Loading posts</p>
+</div></header>
+<div id="deck"><p id="when" aria-hidden="true"></p><div id="time" role="group" aria-label="Jump to a post"></div></div>
+
+<style>
+#list{background:var(--bg);position:relative;border-top:1px solid var(--line)}
+#list .wrap{padding-block:clamp(80px,10vw,128px)}
+#list h2,#about h2{font-size:clamp(32px,4.4vw,56px);line-height:1.08;letter-spacing:-.025em}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 24px}
+#q{flex:1 1 220px;height:48px;border:0;border-radius:8px;background:var(--raise);padding:0 16px}#q::placeholder,.sheet ::placeholder{color:var(--mute)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--card);border-radius:12px;padding:4px}
+.seg button{height:40px;border:0;border-radius:8px;background:none;padding:0 14px;color:var(--soft);transition:background-color .15s,color .15s}
+.seg button:hover{color:var(--ink)}.seg button[aria-pressed=true]{background:#232c27;color:var(--ink)}
+#rows{list-style:none;margin:0;padding:0}
+#rows li{position:relative}
+#rows svg{position:absolute;left:0;top:0;width:40px;height:100%;overflow:visible;fill:none;stroke:#e8efe92e;stroke-width:1.5;transition:stroke .15s}
+#rows svg circle{fill:var(--bg)}
+#rows button{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:4px 32px;width:100%;text-align:left;border:0;background:none;padding:24px 16px 24px 56px;border-radius:12px;transition:background-color .15s}
+#rows button:hover,#rows button:focus-visible{background:var(--card)}
+#rows li:hover svg,#rows li:focus-within svg{stroke:var(--acc)}
+#rows h3{font-size:clamp(20px,2.2vw,26px);line-height:1.28;letter-spacing:-.01em}
+#rows .thought h3{font-family:var(--read);font-weight:400;letter-spacing:0;font-size:clamp(21px,2.3vw,27px)}
+#rows small{font-size:14px;line-height:24px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+#rows p{grid-column:1;color:var(--soft);font-size:15px;max-width:60ch;overflow-wrap:anywhere}
+#rows h3{grid-column:1;grid-row:1}#rows small{grid-column:2;grid-row:1}#rows img{grid-column:2;grid-row:2;width:120px;height:80px;object-fit:cover;border-radius:8px;margin-top:4px;justify-self:end}
+#none{padding:32px 0;color:var(--soft)}
+@media(max-width:640px){#rows button{grid-template-columns:minmax(0,1fr);padding:20px 8px 20px 40px}#rows small{text-align:left;grid-column:1}#rows h3{grid-row:2}#rows img{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}#rows svg{width:28px}}
+#about{padding-bottom:var(--bar);min-height:100svh;display:grid;align-items:end;position:relative}
+#about .wrap{width:100%;padding-block:128px 64px}
+#aboutText{margin-top:24px;font:400 clamp(21px,2.3vw,28px)/1.45 var(--read);max-width:34em;white-space:pre-line}
+#about footer{margin-top:96px;display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--soft);font-size:15px}
+</style>
+<main>
+  <section id="list"><div class="wrap"><h2 id="posts">All posts</h2>
+    <div class="tools"><input id="q" type="search" placeholder="Search" aria-label="Search posts and tags"><div class="seg" id="seg" role="group" aria-label="Kind of post"></div></div>
+    <ul id="rows"></ul><p id="none" hidden></p></div></section>
+  <section id="about"><div class="wrap"><h2>About</h2><p id="aboutText">This is where I write whatever is on my mind. Some posts are one line long. Some take a week.</p><footer><span id="foot">Abir Ahosan Ratul</span><span class="ends"><button class="quiet" id="ownBtn" type="button">Owner</button><button class="btn" id="up">Back to the start</button></span></footer></div></section>
+</main>
+
+<style>
+dialog{border:0;padding:0;max-width:none;max-height:none;color:var(--ink);background:none}dialog::backdrop{background:none}
+body.reading main,body.reading #nav{visibility:hidden}body.reading #film{opacity:0;pointer-events:none}
+#read{width:100%;height:100%;overflow-y:auto;overscroll-behavior:contain}
+#bar{position:sticky;top:0;z-index:3;height:0;display:flex;gap:4px;padding:0 clamp(12px,4vw,52px)}
+#bar .btn{height:40px;padding:0 16px;margin-top:16px;font-size:15px;background:#0d1310d9;flex:none}#bar .btn:hover{background:#232c27}#bar span{flex:1}
+@media(max-width:900px){#bar{position:static}}
+#prog{position:fixed;inset:0 0 auto;height:2px;background:var(--acc);transform-origin:0 0;transform:scaleX(0);z-index:4}
+#rhead{min-height:88svh;display:grid;align-content:end;padding:112px clamp(20px,5vw,64px) 64px}
+#rhead,#rmain{transition:opacity .7s,transform .7s var(--ease)}body.flying #rhead,body.flying #rmain{opacity:0;transform:translateY(12px);transition:none}@keyframes in{from{opacity:0;transform:translateY(12px)}}
+#rtitle{font-size:clamp(40px,7vw,96px);line-height:1.02;letter-spacing:-.03em;max-width:12em}
+.thought #rtitle{font:400 clamp(30px,4.8vw,64px)/1.2 var(--read);letter-spacing:-.01em;max-width:18em}
+#rmeta{color:#c9d3cc;font-size:15px;margin-bottom:16px}
+#rlink{margin-top:28px}#rlink a{display:inline-block;height:48px;line-height:48px;padding:0 20px;border-radius:8px;background:var(--ink);color:#0a100c;text-decoration:none;font-weight:500}
+#rmain{background:linear-gradient(#060a0800,#060a08 160px);padding:64px clamp(20px,5vw,64px) 1px}
+#rbody{max-width:41rem;margin:0 auto 96px;font:400 clamp(19px,1.5vw,21px)/1.7 var(--read);color:#dce4de}
+#rbody>*{margin:0 0 1.2em;overflow-wrap:anywhere}#rbody h3{font:500 1.3em/1.3 var(--ui);letter-spacing:-.01em;margin-top:2em;color:var(--ink)}
+#rbody blockquote{font-size:1.36em;line-height:1.4;color:var(--ink);padding-left:24px;border-left:2px solid var(--acc)}#rbody ul{padding-left:1.1em}#rbody a{color:var(--acc);text-underline-offset:4px}
+#rnext{display:block;width:100%;border:0;border-top:1px solid var(--line);background:none;text-align:left;padding:48px clamp(20px,5vw,64px) 72px;color:var(--soft);transition:background-color .15s}#rnext:hover{background:var(--card)}
+#rnext b{display:block;font-weight:500;color:var(--ink);font-size:clamp(28px,4.4vw,56px);line-height:1.1;letter-spacing:-.025em;margin-top:8px;max-width:18em}
+#rend{background:var(--bg)}
+.photos{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;margin:2.2em 0!important}
+.photos figure{margin:0;flex:1 1 0}
+.photos button{display:block;width:100%;padding:0;border:0;background:var(--card);border-radius:12px;overflow:hidden;cursor:zoom-in}
+.photos img{display:block;width:100%;height:auto;max-height:86svh;object-fit:contain}
+.photos figcaption{font:400 15px/22px var(--ui);color:var(--soft);margin-top:12px}
+@media(min-width:900px){.photos{margin-inline:-88px!important}}
+#zoom{width:100%;height:100%;cursor:zoom-out}#zoom[open]{display:grid;place-content:center;justify-items:center;gap:16px;padding:24px;background:#030504f5}
+#zoom img{max-width:100%;max-height:calc(100svh - 112px);border-radius:8px}#zoom p{color:var(--soft);font-size:15px;text-align:center}#zclose{position:absolute;top:16px;right:clamp(12px,4vw,52px);height:40px;z-index:1}
+.sheet{width:min(100% - 24px,760px);max-height:calc(100% - 24px);margin:auto;overflow-y:auto;background:var(--card);border-radius:16px}.sheet::backdrop{background:#030504cc}
+.sheet form{padding:clamp(20px,4vw,32px) clamp(20px,4vw,32px) 0;display:grid;gap:24px}
+.sheet h2{font-size:28px;line-height:1.15;letter-spacing:-.01em}
+.sheet label,.sheet legend{font-weight:500;display:block;margin-bottom:8px;padding:0}
+.sheet input:not([type=radio]),.sheet textarea{width:100%;border:0;border-radius:8px;background:var(--raise);padding:12px 16px;min-height:48px}
+.sheet textarea{min-height:240px;resize:vertical;display:block;font:400 18px/1.6 var(--read)}
+.sheet fieldset{border:0;padding:0;margin:0}.hint{font-size:14px;line-height:20px;color:var(--mute);margin-top:8px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick label{margin:0;position:relative;cursor:pointer;font-weight:400}
+.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick i{display:grid;place-items:center;height:44px;border-radius:8px;background:var(--raise);font-style:normal;padding-inline:16px;color:var(--soft)}
+.pick input:checked+i{background:var(--ink);color:#0a100c;font-weight:500}.pick input:focus-visible+i{outline:2px solid var(--acc);outline-offset:3px}
+#fscene{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+#fscene i{height:auto;padding:0 0 8px;overflow:hidden;font-size:14px;gap:8px;justify-items:stretch;text-align:center}#fscene label:first-child i{height:100%;padding:0 8px;place-items:center}#fscene label:first-child i::before{display:none}#fscene i::before{content:"";aspect-ratio:5/3;background:#232c27 var(--im,none) 50%/cover}
+@media(max-width:480px){.acts2 .btn{padding:0 14px}}
+.acts2{display:flex;flex-wrap:wrap;gap:8px;position:sticky;bottom:0;background:var(--card);padding-block:16px 24px}
+.msg{color:#e9b872;min-height:24px}
+#photos{margin-top:12px}#shots{list-style:none;margin:0;padding:0;display:grid;gap:8px}#shots:not(:empty){margin-top:4px}
+#shots li{display:flex;gap:16px;background:var(--raise);border-radius:12px;padding:12px}#shots img{width:112px;height:112px;object-fit:cover;border-radius:4px;flex:none}
+#shots li>div{flex:1;display:grid;gap:8px;align-content:start}#shots span{font-size:14px;line-height:20px;color:var(--soft)}#shots input{background:#232c27!important;min-height:40px!important;padding:8px 12px!important}
+#shots li>div>div{display:flex;flex-wrap:wrap;gap:8px}#shots .btn{height:36px;padding:0 12px;font-size:14px}#shots .wait{min-height:64px;align-items:center}#pmsg:empty{display:none}
+#form.drop{outline:2px solid var(--acc);outline-offset:-8px;border-radius:16px}
+#drafts{display:flex;flex-wrap:wrap;gap:8px}
+.ends{display:flex;align-items:center;gap:8px}.quiet{height:48px;padding:0 16px;border:0;border-radius:8px;background:none;color:var(--mute);font-size:14px;transition:color .15s}.quiet:hover{color:var(--ink)}#owner ol{margin:0;padding-left:1.3em;display:grid;gap:8px;color:var(--soft)}#owner a{color:var(--acc);text-underline-offset:4px}
+#toast{position:fixed;inset:auto 0 32px;margin:auto;width:fit-content;max-width:90%;background:var(--ink);color:#0a100c;border-radius:8px;padding:12px 20px;font-weight:500;border:0}
+</style>
+<dialog id="read" aria-labelledby="rtitle"><div id="prog"></div>
+  <div id="bar"><button class="btn" id="rclose">Back</button><span></span><button class="btn own" id="redit" hidden>Edit</button><button class="btn own" id="rdel" hidden>Delete</button></div>
+  <div id="rhead"><p id="rmeta"></p><h2 id="rtitle"></h2><p id="rlink"></p></div>
+  <div id="rmain"><div id="rbody"></div></div><div id="rend"><button id="rnext">Next<b id="rnextT"></b></button></div>
+</dialog>
+<dialog id="zoom" aria-label="Enlarged photo"><button id="zclose" class="btn" aria-label="Close photo">Close</button><img id="zimg" alt=""><p id="zcap"></p></dialog>
+<dialog id="edit" class="sheet" aria-labelledby="etitle"><form id="form">
+  <h2 id="etitle">Write a post</h2>
+  <fieldset id="draftBox" hidden><legend>Your drafts</legend><div id="drafts"></div></fieldset>
+  <fieldset><legend>Kind</legend><div class="pick" id="fkind"></div></fieldset>
+  <div><label for="ftitle">Title</label><input id="ftitle" maxlength="140" autocomplete="off"><p class="hint" id="thint">A thought can go without a title</p></div>
+  <div id="urlBox" hidden><label for="furl">Link address</label><input id="furl" inputmode="url" placeholder="https://"></div>
+  <div><label for="fbody">Text</label><textarea id="fbody" maxlength="60000"></textarea><input type="file" id="pfile" accept="image/*" multiple hidden>
+    <div id="photos"><button class="btn" type="button" id="padd" hidden>Add photos</button><p class="hint" id="phint" hidden>You can also drop or paste pictures here. [photo 1] in the text marks where a photo goes. Put two on one line to show them side by side</p><p class="msg" id="pmsg" role="alert"></p><ul id="shots"></ul></div><p class="hint">Leave an empty line between paragraphs. **bold**, *italic*, # heading, &gt; quote, - list, [text](https://link)</p></div>
+  <div><label for="ftags">Tags</label><input id="ftags" placeholder="life, music" autocomplete="off"></div>
+  <fieldset><legend>Scene behind the post</legend><div class="pick" id="fscene"></div><p class="hint">Photos you add to the post show up here too. To use one only as the background, delete its [photo] mark from the text</p></fieldset>
+  <p class="msg" id="emsg" role="alert"></p>
+  <div class="acts2"><button class="btn main" id="pub">Publish</button><button class="btn" type="button" id="save">Save draft</button><button class="btn" type="button" id="ecancel">Close</button></div>
+</form></dialog>
+<dialog id="settings" class="sheet" style="max-width:560px" aria-labelledby="stitle"><form id="sform">
+  <h2 id="stitle">Site settings</h2>
+  <div><label for="sname">Blog name</label><input id="sname" maxlength="28" required></div>
+  <div><label for="stag">Line under the name</label><input id="stag" maxlength="160"></div>
+  <div><label for="sabout">About text</label><textarea id="sabout" maxlength="2000" style="min-height:152px"></textarea></div>
+  <p class="msg" id="smsg" role="alert"></p>
+  <div class="acts2"><button class="btn main">Save settings</button><button class="btn" type="button" id="scancel">Close</button></div>
+</form></dialog>
+<dialog id="owner" class="sheet" style="max-width:560px" aria-labelledby="otitle"><form id="oform">
+  <h2 id="otitle">Owner sign in</h2>
+  <div id="oin"><p class="hint" style="font-size:16px;line-height:24px;margin:0 0 16px">Only the owner of this blog can write. You need a GitHub key once for each browser.</p>
+    <ol><li>Open <a href="https://github.com/settings/personal-access-tokens/new?name=abir-blog&amp;description=Lets+me+write+on+my+blog&amp;target_name=abirahosan&amp;expires_in=365&amp;contents=write" target="_blank" rel="noopener">GitHub’s new key page</a></li><li>Under Repository access, choose Only select repositories and pick abir-blog</li><li>Under Permissions, Contents must say Read and write</li><li>Press Generate token, copy it and paste it here</li></ol></div>
+  <div id="okeyBox"><label for="okey">GitHub key</label><input id="okey" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_"><p class="hint">It is kept in this browser only. Don’t do this on a shared computer</p></div>
+  <p class="msg" id="omsg" role="alert"></p>
+  <div class="acts2"><button class="btn main" id="ogo">Sign in</button><button class="btn" type="button" id="ocancel">Close</button></div>
+</form></dialog>
+<div id="toast" role="status" popover="manual"></div>
+<script src="js/host.js"></script>
+<script src="js/flight.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/melt.js"></script>
+<script src="js/blog.js"></script>
+</body>
+</html>
