@@ -47,7 +47,7 @@ const when=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'long'
 function place(){
   const n=film.length;at=Math.min(cur_,n-1);
   film.forEach((f,i)=>{const d=at-i;
-    if(Melt.on){const a=f.el.querySelector('.acts'),near=Math.abs(d)<.03;f.el.style.visibility=Math.abs(d)<1&&(near||d>-.98&&d<.98)?'visible':'hidden';f.el.style.opacity=1;f.el.style.transform='';if(a)a.style.opacity=near&&!Melt.busy()?1:0;f.el.inert=!near;return}
+    if(Melt.on){const a=f.el.querySelector('.acts'),near=Math.abs(d)<.03;f.el.style.visibility=Math.abs(d)<1&&(near||d>-.98&&d<.98)?'visible':'hidden';f.el.style.opacity=1;f.el.style.transform='';if(a)a.style.opacity=near&&!Melt.busy()&&!document.body.classList.contains('opening')?1:0;f.el.inert=!near;return}
     const q=Math.max(0,1-Math.max(0,Math.abs(d)-.12)*6);f.el.style.visibility=q>.01?'visible':'hidden';f.el.style.opacity=q;
     // you are pulled backwards: the post you leave shrinks away, the next one settles into its frame
     f.el.style.transform=calm?'':`scale(${(d>0?1/(1+d*3.2):1-d*1.3).toFixed(4)})`;f.el.inert=q<.5});
@@ -65,7 +65,7 @@ addEventListener('scroll',settle,{passive:true});for(const e of['touchstart','po
 const become=(old,el,back)=>{const a=el.querySelector('.acts');if(a){a.style.transition='none';a.style.opacity=0;setTimeout(()=>a.style.transition='',80)}Melt.into(old,el,back,.8,()=>{if(!reading)place()});place()};
 // the words now on screen, in a scene or in an open post
 const onScreen=()=>{if(reading)return[...Melt.words($('rhead')),...$('rbody').children,...$('rnext').children];const f=film[Math.round(cur_)];return f&&$('list').getBoundingClientRect().top>innerHeight*.4?Melt.words(f.el):[]};
-let reading=false,replay;{const B=document.body.classList,open=!location.hash.slice(1)&&S.arrive('thread');const start=()=>{B.remove('opening');B.add('film');if(Melt.on&&!reading&&scrollY<innerHeight*.05)become(null,$('intro'),.4);setTimeout(()=>B.add('seen'),5200)};if(open){B.add('opening');S.landed(start)}else setTimeout(start,700);replay=()=>{if(!S.arrive('thread'))return;B.remove('film','seen');B.add('opening');S.landed(start)}} // the blog's name plays the opening again
+let reading=false,replay;{const B=document.body.classList,open=!location.hash.slice(1)&&S.arrive('thread');const start=()=>{B.remove('opening');B.add('film');if(Melt.on&&!reading&&scrollY<innerHeight*.05)become(null,$('intro'),.4);else if(!reading)place();setTimeout(()=>B.add('seen'),5200)};if(open){B.add('opening');S.landed(start)}else setTimeout(start,700);replay=()=>{if(!S.arrive('thread'))return;B.remove('film','seen');B.add('opening');S.landed(start)}} // the blog's name plays the opening again
 S.off=()=>{if(reading)return false;const l=$('list').getBoundingClientRect();return l.top<=0&&l.bottom>=innerHeight};
 addEventListener('scroll',roll,{passive:true});addEventListener('resize',()=>{lay();roll()});
 

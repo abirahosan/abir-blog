@@ -8,7 +8,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Abir Ahosan Ratul"><meta property="og:description" content="Thoughts, stories and links by Abir Ahosan Ratul. Each one has its own scene."><meta property="og:url" content="https://abirahosan.github.io/abir-blog/"><meta property="og:image" content="https://abirahosan.github.io/abir-blog/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#060a08">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script src="js/early.js"></script>
+<script src="js/early.js?31869b27"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500&family=Geist:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Noto+Serif+Bengali:wght@400;500&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#060a08;--card:#0d1310;--raise:#161d19;--line:#e8efe914;--ink:#e8efe9;--soft:#a7b2aa;--mute:#818c85;--acc:#5fd68c;--ease:cubic-bezier(.22,1,.36,1);--ui:Geist,"Anek Bangla",system-ui,sans-serif;--read:Newsreader,"Noto Serif Bengali",Georgia,serif}
@@ -42,7 +42,7 @@ body.opening #stage:not(.on)::after{content:"";position:absolute;left:50%;top:50
 /* the film bars: they close in slowly when the site opens and pull away when a post is entered */
 .lbox{position:fixed;z-index:1;inset:0 0 auto;height:var(--bar);background:#000;pointer-events:none;transform:translateY(-101%);transition:transform 1.1s var(--film)}
 .lbox.low{inset:auto 0 0;transform:translateY(101%)}
-#intro>*,#nav,#deck{transition:opacity 1.1s}body.opening #intro>*,body.opening #nav,body.opening #deck{opacity:0;transition:none}
+#intro>*,#nav,#deck{transition:opacity 1.1s}body.opening #intro>*,body.opening #nav,body.opening #deck,body.opening #state{opacity:0!important;visibility:hidden!important;transition:none!important}
 body.film:not(.reading) .lbox{transform:none;transition-duration:4.8s}body.film.seen:not(.reading) .lbox{transition-duration:2.4s}
 #nav{position:fixed;z-index:5;inset:0 0 auto;height:var(--bar);display:flex;align-items:center;gap:4px;padding:0 clamp(12px,4vw,52px)}
 #deck{position:fixed;z-index:2;inset:auto 0 0;height:var(--bar)}#deck.past,body.reading #deck{opacity:0;visibility:hidden}
@@ -207,10 +207,10 @@ body.reading main,body.reading #nav{visibility:hidden}body.reading #film{opacity
   <div class="acts2"><button class="btn main" id="ogo">Sign in</button><button class="btn" type="button" id="ocancel">Close</button></div>
 </form></dialog>
 <div id="toast" role="status" popover="manual"></div>
-<script src="js/host.js"></script>
-<script src="js/flight.js"></script>
-<script src="js/stage.js"></script>
-<script src="js/melt.js"></script>
-<script src="js/blog.js"></script>
+<script src="js/host.js?3c8a01fa"></script>
+<script src="js/flight.js?f08c0c52"></script>
+<script src="js/stage.js?c52e275f"></script>
+<script src="js/melt.js?9d9167bf"></script>
+<script src="js/blog.js?f8d31151"></script>
 </body>
 </html>
